@@ -18,6 +18,8 @@ import path from 'path';
 import { spawn } from 'child_process';
 import { test, expect } from '@playwright/test';
 
+const packageJson = require('../package.json');
+
 type CliResult = {
   output: string;
   error: string;
@@ -69,4 +71,32 @@ test('open data URL', async ({}) => {
     output: expect.stringContaining('Deleted user data for'),
     exitCode: 0,
   }));
+});
+
+test('shows help when no command is provided', async ({}) => {
+  expect(await runCli()).toEqual({
+    output: expect.stringContaining('Usage: playwright-cli <command>'),
+    error: '',
+    exitCode: 0,
+  });
+
+  expect(await runCli('-s=docs')).toEqual({
+    output: expect.stringContaining('Usage: playwright-cli <command>'),
+    error: '',
+    exitCode: 0,
+  });
+});
+
+test('supports help and version command aliases', async ({}) => {
+  expect(await runCli('help', 'click')).toEqual({
+    output: expect.stringContaining('playwright-cli click <target> [button]'),
+    error: '',
+    exitCode: 0,
+  });
+
+  expect(await runCli('version')).toEqual({
+    output: packageJson.version,
+    error: '',
+    exitCode: 0,
+  });
 });

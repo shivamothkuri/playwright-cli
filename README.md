@@ -27,6 +27,15 @@ npm install -g @playwright/cli@latest
 playwright-cli --help
 ```
 
+Running `playwright-cli` without a command shows the command overview. You can also use command
+aliases when exploring the CLI:
+
+```bash
+playwright-cli help
+playwright-cli help click
+playwright-cli version
+```
+
 ### Installing skills
 
 Claude Code, GitHub Copilot and others will use the locally installed skills.
