@@ -16,6 +16,8 @@
  */
 
 const { program } = require('playwright-core/lib/tools/cli-client/program');
+const { normalizeCliArgs } = require('./lib/cli-args');
 const packageJson = require('./package.json');
 
+process.argv.splice(2, process.argv.length - 2, ...normalizeCliArgs(process.argv.slice(2)));
 program({ embedderVersion: packageJson.version });
